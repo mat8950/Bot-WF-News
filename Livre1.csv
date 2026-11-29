@@ -1,0 +1,89 @@
+﻿node,planete,type,ennemi,tier,creneaux,part_pct,prochaine_utc
+Cambire,Deimos,Alchemy,The Murmur,D,188,0.43,29/08/2026 9:00
+Memphis,Phobos,Dark Sector Defection,Infested,D,656,1.49,27/08/2026 8:00
+Yursa,Neptune,Dark Sector Defection,Infested,D,529,1.2,05/09/2026 12:59
+Caracol,Saturn,Dark Sector Defection,Infested,D,518,1.18,26/08/2026 9:59
+Seimeni,Ceres,Dark Sector Defense,Infested,A,527,1.2,29/08/2026 17:00
+Sechura,Pluto,Dark Sector Defense,Infested,A,451,1.02,23/08/2026 3:00
+Larzac,Europa,Dark Sector Defense,Infested,C,490,1.11,23/08/2026 9:00
+Sinai,Jupiter,Dark Sector Defense,Infested,C,421,0.96,24/08/2026 17:00
+Sangeru,Sedna,Dark Sector Defense,Infested,C,410,0.93,30/08/2026 12:59
+Coba,Earth,Dark Sector Defense,Infested,D,515,1.17,23/08/2026 20:00
+Romula,Venus,Dark Sector Defense,Infested,D,441,1.0,24/08/2026 3:59
+Akkad,Eris,Dark Sector Defense,Infested,A,409,0.93,27/08/2026 14:00
+Kadesh,Mars,Dark Sector Defense,Infested,D,346,0.79,06/09/2026 20:00
+Ur,Uranus,Dark Sector Disruption,Infested,D,652,1.48,22/08/2026 21:00
+Cholistan,Europa,Dark Sector Excavation,Infested,D,492,1.12,29/08/2026 21:59
+Hieracon,Pluto,Dark Sector Excavation,Infested,D,492,1.12,26/08/2026 23:00
+Tikal,Earth,Dark Sector Excavation,Infested,D,486,1.1,26/08/2026 12:00
+Assur,Uranus,Dark Sector Survival,Infested,D,636,1.44,24/08/2026 8:00
+Zeugma,Phobos,Dark Sector Survival,Infested,D,616,1.4,27/08/2026 0:59
+Gabii,Ceres,Dark Sector Survival,Infested,D,543,1.23,28/08/2026 21:00
+Piscinas,Saturn,Dark Sector Survival,Infested,D,513,1.16,23/08/2026 17:00
+Kelashin,Neptune,Dark Sector Survival,Infested,D,473,1.07,23/08/2026 18:59
+Amarna,Sedna,Dark Sector Survival,Infested,D,423,0.96,24/08/2026 14:00
+Zabala,Eris,Dark Sector Survival,Infested,D,405,0.92,26/08/2026 5:00
+Cameria,Jupiter,Dark Sector Survival,Infested,D,384,0.87,10/09/2026 12:59
+Malva,Venus,Dark Sector Survival,Infested,D,381,0.86,25/08/2026 15:00
+Wahiba,Mars,Dark Sector Survival,Infested,D,366,0.83,29/08/2026 3:59
+Casta,Ceres,Defense,Grineer,S,459,1.04,05/09/2026 11:00
+Helene,Saturn,Defense,Grineer,S,521,1.18,25/08/2026 11:00
+Hydron,Sedna,Defense,Grineer,S,447,1.01,25/08/2026 9:59
+Hyf,Deimos,Defense,Infested,A,1244,2.82,25/08/2026 17:00
+Outer Terminus,Pluto,Defense,Corpus,S,487,1.11,23/08/2026 0:59
+Tessera,Venus,Defense,Corpus,S,426,0.97,22/08/2026 15:00
+Lares,Mercury,Defense,Grineer,C,852,1.93,24/08/2026 9:59
+Stephano,Uranus,Defense,Grineer,C,636,1.44,23/08/2026 6:59
+Gulliver,Phobos,Defense,Corpus,C,612,1.39,28/08/2026 12:59
+Paimon,Europa,Defense,Corpus,C,518,1.18,27/08/2026 21:59
+Lith,Earth,Defense,Grineer,C,483,1.1,23/08/2026 21:00
+Kala-azar,Eris,Defense,Infested,C,407,0.92,23/08/2026 3:59
+Io,Jupiter,Defense,Corpus,C,393,0.89,22/08/2026 21:59
+Spear,Mars,Defense,Grineer,C,387,0.88,23/08/2026 14:00
+Stöfler,Lua,Defense,Grineer,D,836,1.9,24/08/2026 9:00
+Proteus,Neptune,Defense,Corpus,D,528,1.2,23/08/2026 0:00
+Taranis,Void,Defense,Orokin,D,498,1.13,23/08/2026 21:59
+Belenus,Void,Defense,Orokin,D,502,1.14,23/08/2026 18:00
+Apollo,Lua,Disruption,Corpus,D,828,1.88,23/08/2026 12:00
+Laomedeia,Neptune,Disruption,Corpus,D,505,1.15,23/08/2026 9:59
+Kappa,Sedna,Disruption,Grineer,D,441,1.0,22/08/2026 17:00
+Ganymede,Jupiter,Disruption,Corpus,D,428,0.97,22/08/2026 20:00
+Olympus,Mars,Disruption,Grineer,D,373,0.85,26/08/2026 3:59
+Valefor,Europa,Excavation,Corpus,D,512,1.16,27/08/2026 6:00
+Everest,Earth,Excavation,Grineer,D,501,1.14,22/08/2026 18:00
+Despina,Neptune,Excavation,Corpus,D,495,1.12,28/08/2026 5:00
+Kiliken,Venus,Excavation,Corpus,D,397,0.9,25/08/2026 2:00
+Augustus,Mars,Excavation,Grineer,D,347,0.79,30/08/2026 11:00
+Oestrus,Eris,Infested Salvage,Infested,D,445,1.01,27/08/2026 2:00
+Cinxia,Ceres,Interception,Grineer,S,562,1.28,24/08/2026 12:00
+Odin,Mercury,Interception,Grineer,S,878,1.99,28/08/2026 15:00
+Ose,Europa,Interception,Corpus,B,505,1.15,23/08/2026 23:00
+Umbriel,Uranus,Interception,Grineer,A,650,1.48,23/08/2026 15:00
+Cerberus,Pluto,Interception,Corpus,C,529,1.2,26/08/2026 18:59
+Callisto,Jupiter,Interception,Corpus,C,403,0.91,05/09/2026 12:00
+Alator,Mars,Interception,Grineer,A,388,0.88,26/08/2026 8:00
+Mithra,Void,Interception,Orokin,D,535,1.21,25/08/2026 23:00
+Rhea,Saturn,Interception,Grineer,D,494,1.12,05/09/2026 2:00
+Gaia,Earth,Interception,Grineer,D,486,1.1,25/08/2026 6:59
+Berehynia,Sedna,Interception,Grineer,D,395,0.9,24/08/2026 15:00
+Cytherean,Venus,Interception,Corpus,D,394,0.89,11/09/2026 21:00
+Xini,Eris,Interception,Infested,D,394,0.89,22/08/2026 23:00
+Tyana Pass,Mars,Mirror Defense,Crossfire,,363,0.82,02/09/2026 18:59
+Munio,Deimos,Mirror Defense,The Murmur,,224,0.51,24/08/2026 18:00
+Terrorem,Deimos,Survival,Infested,D,1269,2.88,23/08/2026 2:00
+Tycho,Lua,Survival,Corpus,D,876,1.99,24/08/2026 6:59
+Apollodorus,Mercury,Survival,Infested,D,871,1.98,28/08/2026 12:00
+Stickney,Phobos,Survival,Corpus,D,675,1.53,22/08/2026 14:00
+Titan,Saturn,Survival,Grineer,D,506,1.15,24/08/2026 5:00
+Draco,Ceres,Survival,Grineer,D,499,1.13,03/09/2026 15:00
+Ani,Void,Survival,Orokin,D,497,1.13,23/08/2026 8:00
+Mot,Void,Survival,Orokin,D,497,1.13,07/09/2026 0:59
+Palus,Pluto,Survival,Corpus,D,491,1.11,22/08/2026 15:59
+Selkie,Sedna,Survival,Grineer,D,419,0.95,31/08/2026 3:59
+Elara,Jupiter,Survival,Corpus,D,415,0.94,31/08/2026 12:59
+Nimus,Eris,Survival,Infested,D,407,0.92,07/09/2026 6:00
+V Prime,Venus,Survival,Corpus,D,384,0.87,25/08/2026 6:00
+Yuvarium,Lua,Survival,Orokin,D,202,0.46,18/09/2026 9:59
+Oro Works,Zariman,Void Armageddon,Crossfire,,185,0.42,23/08/2026 5:00
+Tuvul Commons,Zariman,Void Cascade,Crossfire,,205,0.47,27/08/2026 20:00
+Everview Arc,Zariman,Void Flood,Crossfire,,187,0.42,03/09/2026 0:00

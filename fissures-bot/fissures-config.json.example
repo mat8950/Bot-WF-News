@@ -1,0 +1,34 @@
+{
+  "webhook_url": "https://discord.com/api/webhooks/YOUR_FISSURES_WEBHOOK_ID/YOUR_FISSURES_WEBHOOK_TOKEN",
+  "poll_interval": 60,
+  "watched_nodes": [
+    "Spear (Mars)",
+    "Kadesh (Mars)",
+    "Helene (Saturn)",
+    "Hydron (Sedna)",
+    "Stephano (Uranus)",
+    "Outer Terminus (Pluto)",
+    "Tessera (Venus)",
+    "Kala-azar (Eris)",
+    "Taveuni (Kuva Fortress)",
+    "Olympus (Olympus)",
+    "Kappa (Sedna)",
+    "Tuvul Commons (Zariman)",
+    "Circulus (Lua)"
+  ],
+  "watched_mission_types": [
+    "Survival",
+    "Disruption",
+    "Defense",
+    "Void Cascade"
+  ],
+  "only_steel_path": true,
+  "ping_roles": {
+    "mission_types": {
+      "Void Cascade": "",
+      "Survival": "",
+      "Disruption": "",
+      "Defense": ""
+    }
+  }
+}

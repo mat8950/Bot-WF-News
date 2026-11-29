@@ -1,0 +1,38 @@
+# Depot public : aucun secret ne doit y entrer.
+
+# Secrets et configuration locale. Seuls les modeles *.example sont versionnes,
+# avec des placeholders.
+.env
+config.json
+orchestrator-config.json
+*-config.json
+
+# Etat d'execution des bots
+seen_*.json
+last_archon_day.json
+watchdog_state.json
+orchestrator-status.json
+logs/
+*.tmp
+
+# Caches telecharges par les bots
+sol_nodes.json
+mission_types.json
+sortie_data.json
+arbitration_schedule.txt
+
+# Binaires : Windows, et Linux (meme nom que leur dossier)
+*.exe
+/orchestrator/orchestrator
+/archon-hunt-bot/archon-hunt-bot
+/hotfix-bot/hotfix-bot
+/invasion-bot/invasion-bot
+/fissures-bot/fissures-bot
+/arbitration-bot/arbitration-bot
+/voidtrader-bot/voidtrader-bot
+/sortie-bot/sortie-bot
+/reset-bot/reset-bot
+/watchdog-bot/watchdog-bot
+
+# Reglages locaux des outils
+.claude/

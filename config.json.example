@@ -1,0 +1,241 @@
+{
+  "archon_roles": {
+    "archon_general": "",
+    "archon_boreal": "",
+    "archon_nira": "",
+    "archon_amar": ""
+  },
+  "hotfix_roles": {
+    "hotfix_general": ""
+  },
+  "general_invasion_role": "",
+  "invasion_roles": {
+    "fieldron_role": "",
+    "detonite_role": "",
+    "mutagen_role": "",
+    "nav_coordinate_role": "",
+    "karak_wraith_role": "",
+    "latron_wraith_role": "",
+    "strun_wraith_role": "",
+    "twin_vipers_wraith_role": "",
+    "sheev_role": "",
+    "dera_vandal_role": "",
+    "snipetron_vandal_role": "",
+    "catalyst_role": "",
+    "reactor_role": "",
+    "forma_role": "",
+    "exilus_role": ""
+  },
+  "invasion_webhooks": {
+    "fieldron_role": "https://discord.com/api/webhooks/YOUR_FIELDRON_WEBHOOK_ID/YOUR_FIELDRON_WEBHOOK_TOKEN",
+    "detonite_role": "https://discord.com/api/webhooks/YOUR_DETONITE_WEBHOOK_ID/YOUR_DETONITE_WEBHOOK_TOKEN",
+    "mutagen_role": "https://discord.com/api/webhooks/YOUR_MUTAGEN_WEBHOOK_ID/YOUR_MUTAGEN_WEBHOOK_TOKEN",
+    "catalyst_role": "https://discord.com/api/webhooks/YOUR_CATALYST_WEBHOOK_ID/YOUR_CATALYST_WEBHOOK_TOKEN",
+    "reactor_role": "https://discord.com/api/webhooks/YOUR_REACTOR_WEBHOOK_ID/YOUR_REACTOR_WEBHOOK_TOKEN",
+    "forma_role": "https://discord.com/api/webhooks/YOUR_FORMA_WEBHOOK_ID/YOUR_FORMA_WEBHOOK_TOKEN"
+  },
+  "fissures_config": {
+    "watched_nodes": [
+      "Spear (Mars)",
+      "Helene (Saturn)",
+      "Hydron (Sedna)",
+      "Stephano (Uranus)",
+      "Outer Terminus (Pluto)",
+      "Tessera (Venus)",
+      "Kala-azar (Eris)",
+      "Taveuni (Kuva Fortress)",
+      "Olympus (Mars)",
+      "Kappa (Sedna)",
+      "Tuvul Commons (Zariman)",
+      "Circulus (Lua)"
+    ],
+    "watched_mission_types": [
+      "Survival",
+      "Disruption",
+      "Defense",
+      "Void Cascade"
+    ],
+    "only_steel_path": true,
+    "ping_roles": {
+      "general": "",
+      "mission_types": {
+        "Void Cascade": "",
+        "Survival": "",
+        "Disruption": "",
+        "Defense": ""
+      },
+      "nodes": {
+        "Hydron (Sedna)": "",
+        "Helene (Saturn)": ""
+      }
+    },
+    "primary_recheck_minutes": 10
+  },
+  "arbitration_config": {
+    "ping_tiers": [
+      "S",
+      "A"
+    ],
+    "advance_notice_hours": 1,
+    "ping_on_start": true,
+    "quiet_mode": "b_tier_only",
+    "upcoming_display": "high_tier",
+    "upcoming_count": 3,
+    "watched_nodes": [],
+    "watched_mission_types": [],
+    "watched_enemies": [],
+    "tiers": {
+      "S": [
+        "Casta",
+        "Cinxia",
+        "Helene",
+        "Hydron",
+        "Odin",
+        "Outer Terminus",
+        "Tessera"
+      ],
+      "A": [
+        "Akkad",
+        "Alator",
+        "Hyf",
+        "Sechura",
+        "Seimeni",
+        "Umbriel"
+      ],
+      "B": [
+        "Ose"
+      ],
+      "C": [
+        "Callisto",
+        "Cerberus",
+        "Gulliver",
+        "Io",
+        "Kala-azar",
+        "Lares",
+        "Larzac",
+        "Lith",
+        "Paimon",
+        "Sangeru",
+        "Sinai",
+        "Spear",
+        "Stephano"
+      ],
+      "D": [
+        "Amarna",
+        "Ani",
+        "Apollo",
+        "Apollodorus",
+        "Assur",
+        "Augustus",
+        "Belenus",
+        "Berehynia",
+        "Cambire",
+        "Cameria",
+        "Caracol",
+        "Cholistan",
+        "Coba",
+        "Cytherean",
+        "Despina",
+        "Draco",
+        "Elara",
+        "Everest",
+        "Gabii",
+        "Gaia",
+        "Ganymede",
+        "Hieracon",
+        "Kadesh",
+        "Kappa",
+        "Kelashin",
+        "Kiliken",
+        "Laomedeia",
+        "Malva",
+        "Memphis",
+        "Mithra",
+        "Mot",
+        "Nimus",
+        "Oestrus",
+        "Olympus",
+        "Palus",
+        "Piscinas",
+        "Proteus",
+        "Rhea",
+        "Romula",
+        "Selkie",
+        "Stickney",
+        "Stöfler",
+        "Taranis",
+        "Terrorem",
+        "Tikal",
+        "Titan",
+        "Tycho",
+        "Ur",
+        "V Prime",
+        "Valefor",
+        "Wahiba",
+        "Xini",
+        "Yursa",
+        "Yuvarium",
+        "Zabala",
+        "Zeugma"
+      ]
+    },
+    "ping_roles": {
+      "general": "",
+      "tiers": {
+        "S": "",
+        "A": ""
+      },
+      "mission_types": {},
+      "enemies": {},
+      "nodes": {}
+    }
+  },
+  "voidtrader_config": {
+    "webhook_url": "",
+    "poll_interval": 1800,
+    "advance_notice_hours": 24,
+    "notify_on_arrival": true,
+    "ping_roles": {
+      "general": "YOUR_VOIDTRADER_ROLE_ID"
+    }
+  },
+  "sortie_config": {
+    "webhook_url": "",
+    "poll_interval": 3600,
+    "ping_roles": {
+      "general": "",
+      "factions": {
+        "Grineer": "",
+        "Corpus": "",
+        "Infested": "",
+        "Corrupted": ""
+      }
+    }
+  },
+  "reset_config": {
+    "webhook_url": "",
+    "poll_interval": 900,
+    "ping_roles": {
+      "general": ""
+    },
+    "shard_rotation": {
+      "anchor_week": 654,
+      "anchor_color": "Crimson",
+      "cycle": [
+        "Crimson",
+        "Amber",
+        "Azure"
+      ],
+      "cost": "30 000",
+      "rank": "rang 5 — Illuminate"
+    }
+  },
+  "watchdog_config": {
+    "stale_threshold_minutes": 10,
+    "failures_before_alert": 2,
+    "successes_before_recovery": 2,
+    "broadcast": true,
+    "clock_drift_tolerance_seconds": 60,
+    "orchestrator_status_max_age_seconds": 300
+  }
+}
