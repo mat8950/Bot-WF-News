@@ -43,6 +43,10 @@ func (bot *FissuresBot) fetchFissures(ctx context.Context) ([]Fissure, worldstat
 	// Discord, elles seraient deja terminees.
 	kept := make([]Fissure, 0, len(fissures))
 	for _, f := range fissures {
+		// warframestat ne connait pas encore les nodes Tau (Fornax, Perita) :
+		// sans cette correction ils arrivent en « TauNode104 » / « Convoy_defense »
+		// et ne matchent aucun filtre.
+		f.Node, f.MissionType = worldstate.CanonicalFissure(f.Node, f.MissionType)
 		if !bot.isExpiringSoon(f.Expiry) {
 			kept = append(kept, f)
 		}

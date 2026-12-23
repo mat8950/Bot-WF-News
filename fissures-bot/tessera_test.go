@@ -11,8 +11,10 @@ func prodConfig() *Config {
 			"Stephano (Uranus)", "Outer Terminus (Pluto)", "Tessera (Venus)",
 			"Kala-azar (Eris)", "Taveuni (Kuva Fortress)", "Olympus (Olympus)",
 			"Kappa (Sedna)", "Tuvul Commons (Zariman)", "Circulus (Lua)",
+			"Void Cascade (Fornax)", "Survival (Fornax)", "Basalt (Perita)",
+			"Coral (Perita)",
 		},
-		WatchedMissionTypes: []string{"Survival", "Disruption", "Defense", "Void Cascade"},
+		WatchedMissionTypes: []string{"Survival", "Disruption", "Defense", "Void Cascade", "Harvest"},
 	}
 }
 

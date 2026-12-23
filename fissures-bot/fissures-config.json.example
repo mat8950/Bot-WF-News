@@ -14,13 +14,18 @@
     "Olympus (Olympus)",
     "Kappa (Sedna)",
     "Tuvul Commons (Zariman)",
-    "Circulus (Lua)"
+    "Circulus (Lua)",
+    "Void Cascade (Fornax)",
+    "Survival (Fornax)",
+    "Basalt (Perita)",
+    "Coral (Perita)"
   ],
   "watched_mission_types": [
     "Survival",
     "Disruption",
     "Defense",
-    "Void Cascade"
+    "Void Cascade",
+    "Harvest"
   ],
   "only_steel_path": true,
   "ping_roles": {

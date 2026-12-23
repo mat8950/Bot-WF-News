@@ -79,6 +79,93 @@ var factions = map[string]string{
 	"FC_TECHROT":     "Techrot",
 }
 
+// tauNodes et tauMissionTypes fixent le vocabulaire des missions du systeme
+// Tau (Fornax, Perita). Historique :
+//   - 2026-12-11 : DE les publie en fissures, WFCD ne les connait pas. Sans
+//     table, warframestat comme le repli DE rendent la cle brute
+//     (« TauNode104 », « Convoy_defense ») et rien ne matche.
+//   - 2026-12-16 : WFCD les ajoute, mais nomme TauNode155 « Silica (Perita) »
+//     et MT_CONVOY_DEFENSE « Convoy ». L'export public officiel DE
+//     (ExportRegions_en.json : name, systemName, missionIndex) dit Coral pour
+//     TauNode155 (index Defense ; Silica est TauNode154, Mobile Defense), et le
+//     jeu affiche Harvest.
+//
+// Ces entrees sont donc des corrections : elles priment sur WFCD. Seuls les
+// nodes vus en fissure y figurent.
+var tauNodes = map[string]Node{
+	"TauNode104": {Value: "Void Cascade (Fornax)", Type: "Void Cascade"},
+	"TauNode124": {Value: "Survival (Fornax)", Type: "Survival"},
+	"TauNode155": {Value: "Coral (Perita)", Type: "Defense"},
+	"TauNode156": {Value: "Basalt (Perita)", Type: "Harvest"},
+}
+
+var tauMissionTypes = map[string]string{
+	"MT_CONVOY_DEFENSE": "Harvest",
+}
+
+// missionTypeAliases ramene a « Harvest » les libelles du meme type :
+// « Convoy_defense » est ce que fabrique warframestat sans table (prefixe
+// MT_ retire, majuscule), « Convoy » celui de WFCD depuis le 2026-12-16.
+var missionTypeAliases = map[string]string{
+	"Convoy_defense": "Harvest",
+	"Convoy":         "Harvest",
+}
+
+// wrongNodeNames corrige un nom deja resolu par warframestat avec l'erreur de
+// WFCD. La paire (nom, type) est exigee : le vrai Silica (TauNode154) est une
+// Mobile Defense et doit garder son nom.
+var wrongNodeNames = map[[2]string]string{
+	{"Silica (Perita)", "Defense"}: "Coral (Perita)",
+}
+
+// addMissing applique les corrections Tau aux tables chargees : nodes et types
+// Tau imposes (l'ennemi de WFCD est garde), libelles alias renommes partout.
+// Idempotent, appele a chaque loadTables.
+func (t *tables) addMissing() {
+	if t.nodes != nil {
+		for k, n := range tauNodes {
+			if n.Enemy == "" {
+				n.Enemy = t.nodes[k].Enemy
+			}
+			t.nodes[k] = n
+		}
+		for k, n := range t.nodes {
+			if v, ok := missionTypeAliases[n.Type]; ok {
+				n.Type = v
+				t.nodes[k] = n
+			}
+		}
+	}
+	if t.missions != nil {
+		for k, v := range t.missions {
+			if a, ok := missionTypeAliases[v]; ok {
+				t.missions[k] = a
+			}
+		}
+		for k, v := range tauMissionTypes {
+			t.missions[k] = v
+		}
+	}
+}
+
+// CanonicalFissure corrige un node et un type de mission tels que les sert
+// warframestat (cle brute, ou nom deja resolu par WFCD), pour qu'ils parlent le
+// meme vocabulaire que le repli DE et que la configuration.
+func CanonicalFissure(node, missionType string) (string, string) {
+	if n, ok := tauNodes[node]; ok {
+		node = n.Value
+	}
+	if v, ok := tauMissionTypes[missionType]; ok {
+		missionType = v
+	} else if v, ok := missionTypeAliases[missionType]; ok {
+		missionType = v
+	}
+	if v, ok := wrongNodeNames[[2]string{node, missionType}]; ok {
+		node = v
+	}
+	return node, missionType
+}
+
 // loadTables ne charge que ce dont le Kind demande a besoin : une table
 // inutilisee est une dependance reseau gratuite sur un chemin de secours.
 func (c *Client) loadTables(ctx context.Context, kind Kind) (*tables, error) {
@@ -139,6 +226,8 @@ func (c *Client) loadTables(ctx context.Context, kind Kind) (*tables, error) {
 			}
 		}
 	}
+
+	t.addMissing()
 
 	if needsSortie && t.sortie == nil {
 		body, err := c.fetchWithCache(ctx, sortieDataURL, "sortie_data.json", func(b []byte) error {
