@@ -11,6 +11,7 @@ orchestrator-config.json
 seen_*.json
 last_archon_day.json
 watchdog_state.json
+planning_state.json
 orchestrator-status.json
 logs/
 *.tmp

@@ -34,7 +34,8 @@ const (
 
 type Config struct {
 	WebhookURL          string              `json:"webhook_url"`
-	PollInterval        int                 `json:"poll_interval"` // in seconds for arbitration
+	PlanningWebhookURL  string              `json:"planning_webhook_url"` // optional, empty disables the planning message
+	PollInterval        int                 `json:"poll_interval"`        // in seconds for arbitration
 	WatchedNodes        []string            `json:"watched_nodes"`
 	WatchedMissionTypes []string            `json:"watched_mission_types"`
 	WatchedEnemies      []string            `json:"watched_enemies"`
@@ -79,6 +80,7 @@ type ArbitrationBot struct {
 	solNodes         map[string]SolNode
 	tierByNode       map[string]string
 	dataFetchedAt    time.Time
+	planningSlot     int64 // start of the last slot rendered in the planning message
 	dryRun           bool
 	now              func() time.Time // overridable for -at testing
 }
@@ -162,6 +164,7 @@ func main() {
 
 	if *once {
 		bot.checkArbitration(ctx)
+		bot.updatePlanning()
 		log.Println("🛑 Arbitration Bot stopped (single run)")
 		return
 	}
@@ -229,6 +232,14 @@ func loadConfiguration(dryRun bool) (*Config, error) {
 	if config.WebhookURL == "" {
 		config.WebhookURL = envWebhook
 	}
+	if config.PlanningWebhookURL == "" {
+		// Pas de suffixe _WEBHOOK_URL : le watchdog diffuse ses incidents a toutes
+		// les variables qui le portent, et ce salon ne doit contenir que le planning.
+		config.PlanningWebhookURL = os.Getenv("ARBITRATION_PLANNING_WEBHOOK")
+	}
+	if strings.Contains(config.PlanningWebhookURL, "YOUR_") {
+		config.PlanningWebhookURL = "" // placeholder left as is: planning disabled
+	}
 
 	if err := config.validate(); err != nil {
 		return nil, err
@@ -277,6 +288,7 @@ func (bot *ArbitrationBot) run(ctx context.Context) {
 
 	// Check immediately on startup
 	bot.checkArbitration(ctx)
+	bot.updatePlanning()
 
 	for {
 		select {
@@ -290,6 +302,7 @@ func (bot *ArbitrationBot) run(ctx context.Context) {
 				}
 			}
 			bot.checkArbitration(ctx)
+			bot.updatePlanning()
 		}
 	}
 }
