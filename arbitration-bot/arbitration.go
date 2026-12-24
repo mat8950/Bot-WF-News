@@ -526,6 +526,10 @@ func (bot *ArbitrationBot) createArbitrationEmbed(notification *Notification) Di
 	var description strings.Builder
 	fmt.Fprintf(&description, "**%s** — %s\n%s", subject.Type, subject.Enemy, timing)
 
+	if bonus := subject.darkSectorDetail(); bonus != "" {
+		fmt.Fprintf(&description, "\n%s", bonus)
+	}
+
 	if notification.Kind == "advance" {
 		fmt.Fprintf(&description, "\n\nEn cours : %s — %s",
 			notification.Current.FullName(), notification.Current.Type)

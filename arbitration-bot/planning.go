@@ -127,7 +127,7 @@ func (bot *ArbitrationBot) planningDescription(idx int) string {
 	if current := bot.arbitrationAt(idx); current != nil && bot.isPingTier(bot.tierOf(current)) {
 		sections = append(sections, fmt.Sprintf("**En cours**\n%s **%s** · %s · %s · fin <t:%d:R>",
 			tierMarker(bot.tierOf(current)), tierLabel(bot.tierOf(current)),
-			current.FullName(), current.Type, current.End.Unix()))
+			current.FullName(), current.Type+current.darkSectorShort(), current.End.Unix()))
 	}
 
 	base := bot.schedule[idx].Start
@@ -153,7 +153,7 @@ func (bot *ArbitrationBot) planningLines(from int, until int64) []string {
 		}
 		tier := bot.tierOf(a)
 		lines = append(lines, fmt.Sprintf("<t:%d:t> %s **%s** · %s · %s · <t:%d:R>",
-			a.Start.Unix(), tierMarker(tier), tierLabel(tier), a.FullName(), a.Type, a.Start.Unix()))
+			a.Start.Unix(), tierMarker(tier), tierLabel(tier), a.FullName(), a.Type+a.darkSectorShort(), a.Start.Unix()))
 	}
 	return lines
 }
