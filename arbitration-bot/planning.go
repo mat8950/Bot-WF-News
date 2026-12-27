@@ -14,10 +14,13 @@ import (
 	"os"
 	"strings"
 	"time"
+	_ "time/tzdata" // le fuseau doit exister meme sans zoneinfo sur la machine
 )
 
 // Planning : un message unique, dans son propre salon, que le bot modifie a
-// chaque nouveau creneau. Il ne mentionne jamais personne.
+// chaque nouveau creneau. A minuit, heure francaise, il est republie et
+// l'ancien supprime, pour signaler le salon comme non lu. Il ne mentionne
+// jamais personne.
 const (
 	planningStateFile = "planning_state.json"
 
@@ -28,6 +31,16 @@ const (
 	embedDescriptionLimit = 4096
 )
 
+var planningZone = mustLoadZone("Europe/Paris")
+
+func mustLoadZone(name string) *time.Location {
+	zone, err := time.LoadLocation(name)
+	if err != nil {
+		panic(err)
+	}
+	return zone
+}
+
 var errPlanningMessageGone = errors.New("message du planning introuvable")
 
 // planningState survit aux redemarrages : sans l'identifiant du message, chaque
@@ -36,6 +49,8 @@ type planningState struct {
 	WebhookID string `json:"webhook_id"`
 	MessageID string `json:"message_id"`
 	Hash      string `json:"hash"`
+	Day       string `json:"day,omitempty"`   // jour francais de publication
+	Stale     string `json:"stale,omitempty"` // ancien message restant a supprimer
 }
 
 type planningPayload struct {
@@ -81,15 +96,29 @@ func (bot *ArbitrationBot) updatePlanning() {
 	}
 
 	sum := sha256.Sum256([]byte(description))
-	next := planningState{WebhookID: webhookID(bot.config.PlanningWebhookURL), Hash: hex.EncodeToString(sum[:])}
+	today := time.Unix(slot, 0).In(planningZone).Format("2006-01-02")
+	next := planningState{WebhookID: webhookID(bot.config.PlanningWebhookURL), Hash: hex.EncodeToString(sum[:]), Day: today}
 
 	state := loadPlanningState()
 	if state.WebhookID == next.WebhookID && state.MessageID != "" {
-		if state.Hash == next.Hash {
-			bot.planningSlot = slot
-			return
+		next.Stale = state.Stale
+		// Un etat sans jour vient d'une version anterieure : son message est
+		// garde jusqu'au prochain minuit.
+		newDay := state.Day != "" && state.Day != today
+		if !newDay {
+			if state.Hash == next.Hash && state.Day == today && state.Stale == "" {
+				bot.planningSlot = slot
+				return
+			}
+			next.MessageID = state.MessageID
+		} else if next.Stale == "" {
+			next.Stale = state.MessageID
+		} else {
+			// Deux suppressions en attente : la plus ancienne est retentee une
+			// derniere fois, l'etat n'en retient qu'une.
+			bot.deletePlanning(next.Stale)
+			next.Stale = state.MessageID
 		}
-		next.MessageID = state.MessageID
 	}
 
 	if next.MessageID != "" {
@@ -117,6 +146,25 @@ func (bot *ArbitrationBot) updatePlanning() {
 		log.Printf("⚠️ Etat du planning non enregistre: %v", err)
 	}
 	log.Println("🗓️ Planning des arbitrages a jour")
+
+	// L'ancien message ne disparait qu'une fois le nouveau publie et memorise.
+	if next.Stale != "" && bot.deletePlanning(next.Stale) {
+		next.Stale = ""
+		if err := savePlanningState(next); err != nil {
+			log.Printf("⚠️ Etat du planning non enregistre: %v", err)
+		}
+	}
+}
+
+// deletePlanning supprime un ancien message. En cas d'echec, il est retente au
+// creneau suivant.
+func (bot *ArbitrationBot) deletePlanning(id string) bool {
+	_, err := bot.sendPlanning(http.MethodDelete, id, planningPayload{})
+	if err != nil && !errors.Is(err, errPlanningMessageGone) {
+		log.Printf("⚠️ Ancien planning non supprime: %v", err)
+		return false
+	}
+	return true
 }
 
 // planningDescription liste les missions a ping : celle en cours, les 24 h qui
@@ -191,7 +239,8 @@ func truncateLines(text string, limit int) string {
 	return cut + more
 }
 
-// sendPlanning cree (POST) ou modifie (PATCH) le message et renvoie son ID.
+// sendPlanning cree (POST), modifie (PATCH) ou supprime (DELETE) le message et
+// renvoie son ID.
 func (bot *ArbitrationBot) sendPlanning(method, messageID string, payload planningPayload) (string, error) {
 	body, err := json.Marshal(payload)
 	if err != nil {
@@ -202,7 +251,7 @@ func (bot *ArbitrationBot) sendPlanning(method, messageID string, payload planni
 	if err != nil {
 		return "", errors.New("URL du webhook de planning invalide")
 	}
-	if method == http.MethodPatch {
+	if method != http.MethodPost {
 		target = target.JoinPath("messages", messageID)
 	} else {
 		// Sans wait=true, Discord ne renvoie pas l'ID du message cree.
@@ -238,11 +287,11 @@ func (bot *ArbitrationBot) sendPlanning(method, messageID string, payload planni
 			log.Printf("Discord rate limit (429), nouvelle tentative dans %s", retryAfter)
 			time.Sleep(retryAfter)
 			continue
-		case resp.StatusCode == http.StatusNotFound && method == http.MethodPatch:
+		case resp.StatusCode == http.StatusNotFound && method != http.MethodPost:
 			return "", errPlanningMessageGone
 		case resp.StatusCode < 200 || resp.StatusCode >= 300:
 			return "", fmt.Errorf("webhook returned status %d", resp.StatusCode)
-		case method == http.MethodPatch:
+		case method != http.MethodPost:
 			return messageID, nil
 		case readErr != nil:
 			return "", readErr

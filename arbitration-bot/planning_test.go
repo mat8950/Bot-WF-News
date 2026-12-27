@@ -35,7 +35,7 @@ func planningTestBot(t *testing.T, status *int) (*ArbitrationBot, *[]planningCal
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
 		*calls = append(*calls, planningCall{r.Method, r.URL.Path, r.URL.Query().Get("wait"), string(body)})
-		if *status != 0 && r.Method == http.MethodPatch {
+		if *status != 0 && r.Method != http.MethodPost {
 			w.WriteHeader(*status)
 			return
 		}
@@ -113,6 +113,90 @@ func TestPlanningUnSeulMessageModifie(t *testing.T) {
 	bot.updatePlanning()
 	if len(*calls) != 2 || (*calls)[1].method != http.MethodPatch || (*calls)[1].path != "/api/webhooks/42/jeton/messages/msg1" {
 		t.Fatalf("modification du meme message attendue: %+v", *calls)
+	}
+}
+
+// midnightSlot renvoie l'index du premier creneau d'un nouveau jour francais.
+func midnightSlot(t *testing.T, bot *ArbitrationBot) int {
+	t.Helper()
+	for i := 1; i < len(bot.schedule); i++ {
+		if bot.slotStart(i).In(planningZone).Hour() == 0 {
+			return i
+		}
+	}
+	t.Fatal("aucun minuit dans le planning de test")
+	return 0
+}
+
+func TestPlanningRepublieAMinuit(t *testing.T) {
+	status := 0
+	bot, calls := planningTestBot(t, &status)
+	m := midnightSlot(t, bot)
+
+	bot.now = func() time.Time { return bot.slotStart(m - 1) }
+	bot.updatePlanning()
+	bot.now = func() time.Time { return bot.slotStart(m) }
+	bot.updatePlanning()
+	bot.now = func() time.Time { return bot.slotStart(m + 1) }
+	bot.updatePlanning()
+
+	var got []string
+	for _, c := range *calls {
+		got = append(got, c.method+" "+c.path)
+	}
+	base := "/api/webhooks/42/jeton"
+	want := []string{
+		"POST " + base,
+		"POST " + base, // le nouveau d'abord
+		"DELETE " + base + "/messages/msg1",
+		"PATCH " + base + "/messages/msg2",
+	}
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Fatalf("appels:\n%s\nattendus:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+	if state := loadPlanningState(); state.MessageID != "msg2" || state.Stale != "" {
+		t.Errorf("etat inattendu: %+v", state)
+	}
+}
+
+func TestPlanningSuppressionRetentee(t *testing.T) {
+	status := 0
+	bot, calls := planningTestBot(t, &status)
+	m := midnightSlot(t, bot)
+	bot.now = func() time.Time { return bot.slotStart(m - 1) }
+	bot.updatePlanning()
+
+	status = http.StatusInternalServerError // touche PATCH et DELETE, pas POST
+	bot.now = func() time.Time { return bot.slotStart(m) }
+	bot.updatePlanning()
+	if state := loadPlanningState(); state.MessageID != "msg2" || state.Stale != "msg1" {
+		t.Fatalf("l'ancien message doit rester a supprimer: %+v", state)
+	}
+
+	status = 0
+	bot.now = func() time.Time { return bot.slotStart(m + 1) }
+	bot.updatePlanning()
+	last := (*calls)[len(*calls)-1]
+	if last.method != http.MethodDelete || !strings.HasSuffix(last.path, "/msg1") {
+		t.Errorf("suppression non retentee: %+v", last)
+	}
+	if state := loadPlanningState(); state.Stale != "" || state.MessageID != "msg2" {
+		t.Errorf("etat inattendu: %+v", state)
+	}
+}
+
+func TestPlanningAncienEtatSansJour(t *testing.T) {
+	status := 0
+	bot, calls := planningTestBot(t, &status)
+	if err := savePlanningState(planningState{WebhookID: "42", MessageID: "ancien", Hash: "x"}); err != nil {
+		t.Fatal(err)
+	}
+	bot.updatePlanning()
+	if len(*calls) != 1 || (*calls)[0].method != http.MethodPatch {
+		t.Fatalf("le message existant doit etre garde: %+v", *calls)
+	}
+	if state := loadPlanningState(); state.Day == "" {
+		t.Error("jour non memorise")
 	}
 }
 
