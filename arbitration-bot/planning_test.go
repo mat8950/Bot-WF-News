@@ -154,7 +154,7 @@ func TestPlanningRepublieAMinuit(t *testing.T) {
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Fatalf("appels:\n%s\nattendus:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
 	}
-	if state := loadPlanningState(); state.MessageID != "msg2" || state.Stale != "" {
+	if state := loadState(planningStateFile); state.MessageID != "msg2" || state.Stale != "" {
 		t.Errorf("etat inattendu: %+v", state)
 	}
 }
@@ -169,7 +169,7 @@ func TestPlanningSuppressionRetentee(t *testing.T) {
 	status = http.StatusInternalServerError // touche PATCH et DELETE, pas POST
 	bot.now = func() time.Time { return bot.slotStart(m) }
 	bot.updatePlanning()
-	if state := loadPlanningState(); state.MessageID != "msg2" || state.Stale != "msg1" {
+	if state := loadState(planningStateFile); state.MessageID != "msg2" || state.Stale != "msg1" {
 		t.Fatalf("l'ancien message doit rester a supprimer: %+v", state)
 	}
 
@@ -180,7 +180,7 @@ func TestPlanningSuppressionRetentee(t *testing.T) {
 	if last.method != http.MethodDelete || !strings.HasSuffix(last.path, "/msg1") {
 		t.Errorf("suppression non retentee: %+v", last)
 	}
-	if state := loadPlanningState(); state.Stale != "" || state.MessageID != "msg2" {
+	if state := loadState(planningStateFile); state.Stale != "" || state.MessageID != "msg2" {
 		t.Errorf("etat inattendu: %+v", state)
 	}
 }
@@ -188,14 +188,14 @@ func TestPlanningSuppressionRetentee(t *testing.T) {
 func TestPlanningAncienEtatSansJour(t *testing.T) {
 	status := 0
 	bot, calls := planningTestBot(t, &status)
-	if err := savePlanningState(planningState{WebhookID: "42", MessageID: "ancien", Hash: "x"}); err != nil {
+	if err := saveState(planningStateFile, planningState{WebhookID: "42", MessageID: "ancien", Hash: "x"}); err != nil {
 		t.Fatal(err)
 	}
 	bot.updatePlanning()
 	if len(*calls) != 1 || (*calls)[0].method != http.MethodPatch {
 		t.Fatalf("le message existant doit etre garde: %+v", *calls)
 	}
-	if state := loadPlanningState(); state.Day == "" {
+	if state := loadState(planningStateFile); state.Day == "" {
 		t.Error("jour non memorise")
 	}
 }
@@ -220,7 +220,7 @@ func TestPlanningMessageSupprimeEtPanne(t *testing.T) {
 	if len(*calls) != 5 || (*calls)[4].method != http.MethodPost {
 		t.Fatalf("republication attendue apres 404: %+v", *calls)
 	}
-	if state := loadPlanningState(); state.MessageID != "msg5" || state.WebhookID != "42" {
+	if state := loadState(planningStateFile); state.MessageID != "msg5" || state.WebhookID != "42" {
 		t.Errorf("etat inattendu: %+v", state)
 	}
 }

@@ -49,7 +49,7 @@ type planningState struct {
 	WebhookID string `json:"webhook_id"`
 	MessageID string `json:"message_id"`
 	Hash      string `json:"hash"`
-	Day       string `json:"day,omitempty"`   // jour francais de publication
+	Day       string `json:"day,omitempty"`   // jour ou mois francais de publication
 	Stale     string `json:"stale,omitempty"` // ancien message restant a supprimer
 }
 
@@ -97,71 +97,86 @@ func (bot *ArbitrationBot) updatePlanning() {
 
 	sum := sha256.Sum256([]byte(description))
 	today := time.Unix(slot, 0).In(planningZone).Format("2006-01-02")
-	next := planningState{WebhookID: webhookID(bot.config.PlanningWebhookURL), Hash: hex.EncodeToString(sum[:]), Day: today}
+	if bot.publish(planningStateFile, "Planning", today, hex.EncodeToString(sum[:]), func() ([]byte, string, error) {
+		body, err := json.Marshal(payload)
+		return body, "application/json", err
+	}) {
+		bot.planningSlot = slot
+	}
+}
 
-	state := loadPlanningState()
+// publish garde un seul message a jour dans le salon du planning : modifie tant
+// que la periode dure, republie quand elle change. Renvoie false si l'envoi est
+// a retenter.
+func (bot *ArbitrationBot) publish(file, label, period, hash string, build func() ([]byte, string, error)) bool {
+	next := planningState{WebhookID: webhookID(bot.config.PlanningWebhookURL), Hash: hash, Day: period}
+
+	state := loadState(file)
 	if state.WebhookID == next.WebhookID && state.MessageID != "" {
 		next.Stale = state.Stale
-		// Un etat sans jour vient d'une version anterieure : son message est
-		// garde jusqu'au prochain minuit.
-		newDay := state.Day != "" && state.Day != today
-		if !newDay {
-			if state.Hash == next.Hash && state.Day == today && state.Stale == "" {
-				bot.planningSlot = slot
-				return
+		// Un etat sans periode vient d'une version anterieure : son message est
+		// garde jusqu'au prochain changement.
+		if state.Day == "" || state.Day == period {
+			if state.Hash == hash && state.Day == period && state.Stale == "" {
+				return true
 			}
 			next.MessageID = state.MessageID
-		} else if next.Stale == "" {
-			next.Stale = state.MessageID
 		} else {
-			// Deux suppressions en attente : la plus ancienne est retentee une
-			// derniere fois, l'etat n'en retient qu'une.
-			bot.deletePlanning(next.Stale)
+			if next.Stale != "" {
+				// L'etat ne retient qu'une suppression en attente : la plus
+				// ancienne est tentee une derniere fois.
+				bot.deleteMessage(label, next.Stale)
+			}
 			next.Stale = state.MessageID
 		}
+	}
+
+	body, contentType, err := build()
+	if err != nil {
+		log.Printf("⚠️ %s non genere: %v", label, err)
+		return false
 	}
 
 	if next.MessageID != "" {
-		_, err := bot.sendPlanning(http.MethodPatch, next.MessageID, payload)
+		_, err := bot.sendMessage(http.MethodPatch, next.MessageID, body, contentType)
 		if errors.Is(err, errPlanningMessageGone) {
-			log.Println("ℹ️ Message du planning supprime sur Discord, republication")
+			log.Printf("ℹ️ %s: message supprime sur Discord, republication", label)
 			next.MessageID = ""
 		} else if err != nil {
-			log.Printf("⚠️ Planning non mis a jour, il sera retente: %v", err)
-			return
+			log.Printf("⚠️ %s non mis a jour, il sera retente: %v", label, err)
+			return false
 		}
 	}
-
 	if next.MessageID == "" {
-		id, err := bot.sendPlanning(http.MethodPost, "", payload)
+		id, err := bot.sendMessage(http.MethodPost, "", body, contentType)
 		if err != nil {
-			log.Printf("⚠️ Planning non publie, il sera retente: %v", err)
-			return
+			log.Printf("⚠️ %s non publie, il sera retente: %v", label, err)
+			return false
 		}
 		next.MessageID = id
 	}
 
-	bot.planningSlot = slot
-	if err := savePlanningState(next); err != nil {
-		log.Printf("⚠️ Etat du planning non enregistre: %v", err)
+	if err := saveState(file, next); err != nil {
+		log.Printf("⚠️ %s: etat non enregistre: %v", label, err)
 	}
-	log.Println("🗓️ Planning des arbitrages a jour")
+	log.Printf("🗓️ %s des arbitrages a jour", label)
 
 	// L'ancien message ne disparait qu'une fois le nouveau publie et memorise.
-	if next.Stale != "" && bot.deletePlanning(next.Stale) {
+	if next.Stale != "" && bot.deleteMessage(label, next.Stale) {
 		next.Stale = ""
-		if err := savePlanningState(next); err != nil {
-			log.Printf("⚠️ Etat du planning non enregistre: %v", err)
+		if err := saveState(file, next); err != nil {
+			log.Printf("⚠️ %s: etat non enregistre: %v", label, err)
 		}
 	}
+	return true
 }
 
-// deletePlanning supprime un ancien message. En cas d'echec, il est retente au
+// deleteMessage supprime un ancien message. En cas d'echec, il est retente au
 // creneau suivant.
-func (bot *ArbitrationBot) deletePlanning(id string) bool {
-	_, err := bot.sendPlanning(http.MethodDelete, id, planningPayload{})
+func (bot *ArbitrationBot) deleteMessage(label, id string) bool {
+	_, err := bot.sendMessage(http.MethodDelete, id, nil, "application/json")
 	if err != nil && !errors.Is(err, errPlanningMessageGone) {
-		log.Printf("⚠️ Ancien planning non supprime: %v", err)
+		log.Printf("⚠️ %s: ancien message non supprime: %v", label, err)
 		return false
 	}
 	return true
@@ -239,14 +254,9 @@ func truncateLines(text string, limit int) string {
 	return cut + more
 }
 
-// sendPlanning cree (POST), modifie (PATCH) ou supprime (DELETE) le message et
+// sendMessage cree (POST), modifie (PATCH) ou supprime (DELETE) le message et
 // renvoie son ID.
-func (bot *ArbitrationBot) sendPlanning(method, messageID string, payload planningPayload) (string, error) {
-	body, err := json.Marshal(payload)
-	if err != nil {
-		return "", err
-	}
-
+func (bot *ArbitrationBot) sendMessage(method, messageID string, body []byte, contentType string) (string, error) {
 	target, err := url.Parse(bot.config.PlanningWebhookURL)
 	if err != nil {
 		return "", errors.New("URL du webhook de planning invalide")
@@ -265,7 +275,7 @@ func (bot *ArbitrationBot) sendPlanning(method, messageID string, payload planni
 		if err != nil {
 			return "", errors.New("requete de planning invalide")
 		}
-		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Content-Type", contentType)
 		req.Header.Set("User-Agent", "Warframe-Arbitration-Bot/1.0")
 
 		resp, err := bot.httpClient.Do(req)
@@ -321,27 +331,27 @@ func webhookID(raw string) string {
 	return parts[len(parts)-2]
 }
 
-func loadPlanningState() planningState {
+func loadState(file string) planningState {
 	var state planningState
-	raw, err := os.ReadFile(planningStateFile)
+	raw, err := os.ReadFile(file)
 	if err != nil {
 		return state
 	}
 	if err := json.Unmarshal(raw, &state); err != nil {
-		log.Println("⚠️ Etat du planning illisible, un nouveau message sera publie")
+		log.Printf("⚠️ %s illisible, un nouveau message sera publie", file)
 		return planningState{}
 	}
 	return state
 }
 
-func savePlanningState(state planningState) error {
+func saveState(file string, state planningState) error {
 	raw, err := json.Marshal(state)
 	if err != nil {
 		return err
 	}
-	tmp := planningStateFile + ".tmp"
+	tmp := file + ".tmp"
 	if err := os.WriteFile(tmp, raw, 0o600); err != nil {
 		return err
 	}
-	return os.Rename(tmp, planningStateFile)
+	return os.Rename(tmp, file)
 }

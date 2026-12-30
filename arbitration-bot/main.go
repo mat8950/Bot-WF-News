@@ -81,6 +81,7 @@ type ArbitrationBot struct {
 	tierByNode       map[string]string
 	dataFetchedAt    time.Time
 	planningSlot     int64 // start of the last slot rendered in the planning message
+	calendarSlot     int64 // idem pour le calendrier
 	dryRun           bool
 	now              func() time.Time // overridable for -at testing
 }
@@ -105,9 +106,10 @@ func main() {
 	dryRun := flag.Bool("dry-run", false, "resolve and log notifications without posting to Discord")
 	once := flag.Bool("once", false, "run a single check then exit")
 	at := flag.String("at", "", "pretend it is this time (unix seconds or RFC3339), for testing a given slot")
+	calendar := flag.String("calendar", "", "ecrit le calendrier de la semaine de ce jour (AAAA-MM-JJ) en PNG puis s'arrete")
 	flag.Parse()
 
-	config, err := loadConfiguration(*dryRun)
+	config, err := loadConfiguration(*dryRun || *calendar != "")
 	if err != nil {
 		log.Fatalf("Failed to load configuration: %v", err)
 	}
@@ -150,6 +152,13 @@ func main() {
 		log.Fatalf("Failed to load arbitration data: %v", err)
 	}
 
+	if *calendar != "" {
+		if err := bot.writeCalendar(*calendar); err != nil {
+			log.Fatalf("Calendrier non genere: %v", err)
+		}
+		return
+	}
+
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
@@ -164,6 +173,7 @@ func main() {
 
 	if *once {
 		bot.checkArbitration(ctx)
+		bot.updateCalendar()
 		bot.updatePlanning()
 		log.Println("🛑 Arbitration Bot stopped (single run)")
 		return
@@ -288,6 +298,7 @@ func (bot *ArbitrationBot) run(ctx context.Context) {
 
 	// Check immediately on startup
 	bot.checkArbitration(ctx)
+	bot.updateCalendar()
 	bot.updatePlanning()
 
 	for {
@@ -302,6 +313,7 @@ func (bot *ArbitrationBot) run(ctx context.Context) {
 				}
 			}
 			bot.checkArbitration(ctx)
+			bot.updateCalendar()
 			bot.updatePlanning()
 		}
 	}
