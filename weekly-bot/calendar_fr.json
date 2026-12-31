@@ -1,0 +1,527 @@
+{
+ "/lotus/upgrades/calendar/abilitystrength": {
+  "en": "Power Gains",
+  "title": "Power Gains",
+  "desc": "+25 % de Puissance des pouvoirs"
+ },
+ "/lotus/upgrades/calendar/armor": {
+  "en": "Thick Skin",
+  "title": "Thick Skin",
+  "desc": "+250 d'Armure"
+ },
+ "/lotus/upgrades/calendar/attackandmovementspeedoncritmelee": {
+  "en": "Hit'N'Split",
+  "title": "Hit'N'Split",
+  "desc": "Les coups critiques en mêlée ont une chance d'augmenter la vitesse d'attaque et de déplacement de 5 % pendant 10 s"
+ },
+ "/lotus/upgrades/calendar/blasteveryxshots": {
+  "en": "Have A Blast",
+  "title": "Have A Blast",
+  "desc": "Un tir sur 10 ajoute 10 cumuls de Déflagration"
+ },
+ "/lotus/upgrades/calendar/companiondamage": {
+  "en": "Got Your Back",
+  "title": "Got Your Back",
+  "desc": "Spectres et compagnons : +250 % de dégâts"
+ },
+ "/lotus/upgrades/calendar/companionsbuffnearbyplayer": {
+  "en": "More the Merrier",
+  "title": "More the Merrier",
+  "desc": "Chaque allié non-Tenno à moins de 20 m donne +5 % de vitesse d'attaque en mêlée et +20 % de cadence de tir"
+ },
+ "/lotus/upgrades/calendar/companionsradiationchance": {
+  "en": "Friendly Fallout",
+  "title": "Friendly Fallout",
+  "desc": "Spectres et compagnons : 25 % de chance d'infliger Radiation"
+ },
+ "/lotus/upgrades/calendar/electricstatusdamageandchance": {
+  "en": "Bottled Lightning",
+  "title": "Bottled Lightning",
+  "desc": "+25 % de dégâts de statut et de chance de statut Électrique, toutes armes"
+ },
+ "/lotus/upgrades/calendar/energyorbtoabilityrange": {
+  "en": "Broadened Horizons",
+  "title": "Broadened Horizons",
+  "desc": "Ramasser de l'Énergie : +10 % de Portée des pouvoirs pendant 10 s"
+ },
+ "/lotus/upgrades/calendar/energyrestoration": {
+  "en": "Espresso Shots",
+  "title": "Espresso Shots",
+  "desc": "+2 d'Énergie par seconde"
+ },
+ "/lotus/upgrades/calendar/energywavesoncombo": {
+  "en": "Combo Wave",
+  "title": "Combo Wave",
+  "desc": "À partir d'un combo x7, les attaques de mêlée lancent des vagues d'énergie"
+ },
+ "/lotus/upgrades/calendar/finisherchancepercombomultiplier": {
+  "en": "Combo Killer",
+  "title": "Combo Killer",
+  "desc": "Un coup de mêlée peut exposer l'ennemi à un coup de grâce : 5 % par multiplicateur de combo, 65 % au maximum avec Venka Prime"
+ },
+ "/lotus/upgrades/calendar/gaschancetoprimaryandsecondary": {
+  "en": "Toxic Shot",
+  "title": "Toxic Shot",
+  "desc": "+25 % de chance de statut Gaz, armes principales et secondaires"
+ },
+ "/lotus/upgrades/calendar/generateomniorbsonweakkill": {
+  "en": "Involuntary Transfusion",
+  "title": "Involuntary Transfusion",
+  "desc": "Éliminer sur un point faible : 25 % de chance de créer un Orbe universel"
+ },
+ "/lotus/upgrades/calendar/guidingmissileschance": {
+  "en": "Tickshots",
+  "title": "Tickshots",
+  "desc": "Chaque tir réussi ajoute 10 % de chance de lancer un projectile à tête chercheuse ; tirer réduit cette chance de 5 %"
+ },
+ "/lotus/upgrades/calendar/healingeffects": {
+  "en": "Emergency Medicine",
+  "title": "Emergency Medicine",
+  "desc": "Restauration des Orbes : +25 %"
+ },
+ "/lotus/upgrades/calendar/magazinecapacity": {
+  "en": "Heavy Mags",
+  "title": "Heavy Mags",
+  "desc": "+25 % de capacité de chargeur"
+ },
+ "/lotus/upgrades/calendar/magnetstatuspull": {
+  "en": "Force Of Attraction",
+  "title": "Force Of Attraction",
+  "desc": "Le statut Magnétique attire aussi les ennemis à 1 m par cumul"
+ },
+ "/lotus/upgrades/calendar/magnitizewithinrangeeveryxcasts": {
+  "en": "Magnetic Menace",
+  "title": "Magnetic Menace",
+  "desc": "Un pouvoir sur 5 inflige Magnétique à un ennemi devant vous, à 50 m maximum"
+ },
+ "/lotus/upgrades/calendar/meleeattackspeed": {
+  "en": "No Quarter",
+  "title": "No Quarter",
+  "desc": "+25 % de vitesse d'attaque en mêlée"
+ },
+ "/lotus/upgrades/calendar/meleecritchance": {
+  "en": "Practiced Precision",
+  "title": "Practiced Precision",
+  "desc": "+20 % de chance critique en mêlée (x2 en attaque lourde)"
+ },
+ "/lotus/upgrades/calendar/orbsduplicateonpickup": {
+  "en": "Targeted Medicine",
+  "title": "Targeted Medicine",
+  "desc": "Tirer sur un Orbe de santé le ramasse ; 25 % de chance de le dupliquer"
+ },
+ "/lotus/upgrades/calendar/overshieldcap": {
+  "en": "Harden Up",
+  "title": "Harden Up",
+  "desc": "Limite de Surbouclier +50 % ; chaque élimination donne 50 de bouclier"
+ },
+ "/lotus/upgrades/calendar/powerstrengthandefficiencyperenergyspent": {
+  "en": "Overpower",
+  "title": "Overpower",
+  "desc": "Lancer un pouvoir : +2 % de Puissance et -1 % d'Efficacité par unité d'énergie dépensée, pendant 5 s"
+ },
+ "/lotus/upgrades/calendar/punchtoprimary": {
+  "en": "Punchcard",
+  "title": "Punchcard",
+  "desc": "+1,5 m de Perforation, armes principales"
+ },
+ "/lotus/upgrades/calendar/radialjavelinonheavy": {
+  "en": "Heavy Javelin",
+  "title": "Heavy Javelin",
+  "desc": "Les attaques lourdes de mêlée déclenchent Javelot Radial (3 m, 1000 de dégâts), amplifié par le multiplicateur de combo"
+ },
+ "/lotus/upgrades/calendar/radiationprocontakedamage": {
+  "en": "Psionic Feedback",
+  "title": "Psionic Feedback",
+  "desc": "Subir des dégâts : 10 % de chance de déclencher une explosion de Radiation (250 de dégâts, 5 m)"
+ },
+ "/lotus/upgrades/calendar/refundbulletonstatusproc": {
+  "en": "Free Shot",
+  "title": "Free Shot",
+  "desc": "Déclencher un statut : 10 % de chance de récupérer la balle tirée"
+ },
+ "/lotus/types/challenges/calendar1999/calendardestroypropseasy": {
+  "en": "Destroy 75 Containers",
+  "title": "Affamer la Bête",
+  "desc": "Détruire 75 conteneurs"
+ },
+ "/lotus/types/challenges/calendar1999/calendardestroypropshard": {
+  "en": "Destroy 300 Containers",
+  "title": "Affamer la Bête",
+  "desc": "Détruire 300 conteneurs"
+ },
+ "/lotus/types/challenges/calendar1999/calendardestroypropsmedium": {
+  "en": "Destroy 150 Containers",
+  "title": "Affamer la Bête",
+  "desc": "Détruire 150 conteneurs"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillenemieseasy": {
+  "en": "Kill 250 Enemies",
+  "title": "Remonter la Pente",
+  "desc": "Éliminer 250 Ennemis"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillenemieshard": {
+  "en": "Kill 1,000 Enemies",
+  "title": "Remonter la Pente",
+  "desc": "Éliminer 1000 Ennemis"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillenemiesmedium": {
+  "en": "Kill 500 Enemies",
+  "title": "Remonter la Pente",
+  "desc": "Éliminer 500 Ennemis"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillenemieswithabilitieseasy": {
+  "en": "Kill 150 Enemies with Abilities",
+  "title": "Démonstration de Puissance",
+  "desc": "Éliminer 150 ennemis avec des Pouvoirs"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillenemieswithabilitieshard": {
+  "en": "Kill 500 Enemies with Abilities",
+  "title": "Démonstration de Puissance",
+  "desc": "Éliminer 500 ennemis avec des Pouvoirs"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillenemieswithabilitiesmedium": {
+  "en": "Kill 300 Enemies with Abilities",
+  "title": "Démonstration de Puissance",
+  "desc": "Éliminer 300 ennemis avec des Pouvoirs"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillenemieswithmeleeeasy": {
+  "en": "Kill 150 Enemies with Melee Weapons",
+  "title": "Par la Lame",
+  "desc": "Éliminer 150 ennemis avec des armes de Mêlée"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillenemieswithmeleehard": {
+  "en": "Kill 500 Enemies with Melee Weapons",
+  "title": "Par la Lame",
+  "desc": "Éliminer 500 ennemis avec des armes de Mêlée"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillenemieswithmeleemedium": {
+  "en": "Kill 300 Enemies with Melee Weapons",
+  "title": "Par la Lame",
+  "desc": "Éliminer 300 ennemis avec des armes de Mêlée"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilleximuseasy": {
+  "en": "Kill 10 Eximus",
+  "title": "Ex-Eximus",
+  "desc": "Éliminer 10 Ennemis Eximus"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilleximushard": {
+  "en": "Kill 30 Eximus",
+  "title": "Ex-Eximus",
+  "desc": "Éliminer 30 Ennemis Eximus"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilleximusmedium": {
+  "en": "Kill 20 Eximus",
+  "title": "Ex-Eximus",
+  "desc": "Éliminer 20 Ennemis Eximus"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillscaldraenemieseasy": {
+  "en": "Kill 150 Scaldra Troops",
+  "title": "Punir la Scaldra",
+  "desc": "Éliminer 150 unités Scaldras"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillscaldraenemieshard": {
+  "en": "Kill 500 Scaldra Troops",
+  "title": "Punir la Scaldra",
+  "desc": "Éliminer 500 unités Scaldras"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillscaldraenemiesmedium": {
+  "en": "Kill 350 Scaldra Troops",
+  "title": "Punir la Scaldra",
+  "desc": "Éliminer 350 unités Scaldras"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillscaldraenemieswithabilitieseasy": {
+  "en": "Kill 75 Scaldra Troops with Abilities",
+  "title": "Stupeur et Effroi",
+  "desc": "Éliminer avec des Pouvoirs 75 unités Scaldras"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillscaldraenemieswithabilitieshard": {
+  "en": "Kill 250 Scaldra Troops with Abilities",
+  "title": "Stupeur et Effroi",
+  "desc": "Éliminer avec des Pouvoirs 250 unités Scaldras"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillscaldraenemieswithabilitiesmedium": {
+  "en": "Kill 150 Scaldra Troops with Abilities",
+  "title": "Stupeur et Effroi",
+  "desc": "Éliminer avec des Pouvoirs 150 unités Scaldras"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillscaldraenemieswithmeleeeasy": {
+  "en": "Kill 75 Scaldra Troops with Melee Weapons",
+  "title": "Affaire Personnelle",
+  "desc": "Éliminer 75 unités Scaldras avec des armes de Mêlée"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillscaldraenemieswithmeleehard": {
+  "en": "Kill 250 Scaldra Troops with Melee Weapons",
+  "title": "Affaire Personnelle",
+  "desc": "Éliminer 250 unités Scaldras avec des armes de Mêlée"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkillscaldraenemieswithmeleemedium": {
+  "en": "Kill 150 Scaldra Troops with Melee Weapons",
+  "title": "Affaire Personnelle",
+  "desc": "Éliminer 150 unités Scaldras avec des armes de Mêlée"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilltankhard": {
+  "en": "Destroy 1 Tanks",
+  "title": "Arrête ton Char",
+  "desc": "Détruire 1 char"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilltechrotenemieseasy": {
+  "en": "Kill 250 Techrot",
+  "title": "Purger l'infection",
+  "desc": "Éliminer 250 Techrot"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilltechrotenemieshard": {
+  "en": "Kill 750 Techrot",
+  "title": "Purger l'infection",
+  "desc": "Éliminer 750 Techrot"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilltechrotenemiesmedium": {
+  "en": "Kill 500 Techrot",
+  "title": "Purger l'infection",
+  "desc": "Éliminer 500 Techrot"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilltechrotenemieswithabilitieseasy": {
+  "en": "Kill 100 Techrot with Abilities",
+  "title": "Nul et non avenu",
+  "desc": "Éliminer 100 Techrots avec des Pouvoirs"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilltechrotenemieswithabilitieshard": {
+  "en": "Kill 300 Techrot with Abilities",
+  "title": "Nul et non avenu",
+  "desc": "Éliminer 300 Techrots avec des Pouvoirs"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilltechrotenemieswithabilitiesmedium": {
+  "en": "Kill 200 Techrot with Abilities",
+  "title": "Nul et non avenu",
+  "desc": "Éliminer 200 Techrots avec des Pouvoirs"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilltechrotenemieswithmeleeeasy": {
+  "en": "Kill 100 Techrot with Melee Weapons",
+  "title": "Décharge Électronique",
+  "desc": "Éliminer 100 ennemis Techrot avec des armes de Mêlée"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilltechrotenemieswithmeleehard": {
+  "en": "Kill 300 Techrot with Melee Weapons",
+  "title": "Décharge Électronique",
+  "desc": "Éliminer 300 ennemis Techrot avec des armes de Mêlée"
+ },
+ "/lotus/types/challenges/calendar1999/calendarkilltechrotenemieswithmeleemedium": {
+  "en": "Kill 200 Techrot with Melee Weapons",
+  "title": "Décharge Électronique",
+  "desc": "Éliminer 200 ennemis Techrot avec des armes de Mêlée"
+ },
+ "/lotus/storeitems/types/boosterpacks/calendarartifactpack": {
+  "en": "Arcane Enhancements",
+  "title": "1 Arcane aléatoire",
+  "icon": "i_arcane"
+ },
+ "/lotus/storeitems/types/boosterpacks/calendarmajorartifactpack": {
+  "en": "Arcane Enhancements: Double Pack",
+  "title": "2 Arcanes aléatoires",
+  "icon": "i_arcane"
+ },
+ "/lotus/storeitems/types/boosterpacks/calendarrivenpack": {
+  "en": "Riven",
+  "title": "Mod Riven",
+  "icon": "i_riven"
+ },
+ "/lotus/types/storeitems/packages/calendar/calendarkuvabundlelarge": {
+  "en": "6000 x Kuva",
+  "title": "6 000 Kuva",
+  "icon": "i_kuva"
+ },
+ "/lotus/types/storeitems/packages/calendar/calendarkuvabundlesmall": {
+  "en": "2000 x Kuva",
+  "title": "2 000 Kuva",
+  "icon": "i_kuva"
+ },
+ "/lotus/types/storeitems/packages/calendar/calendarvosforpack": {
+  "en": "Vosfor Cache",
+  "title": "200 Vosfors",
+  "icon": "i_vosfor"
+ },
+ "/lotus/storeitems/types/recipes/components/formablueprint": {
+  "en": "Forma Blueprint",
+  "title": "Schéma de Forma",
+  "icon": "i_forma"
+ },
+ "/lotus/storeitems/types/items/miscitems/weaponprimaryarcaneunlocker": {
+  "en": "Weapon Primary Arcane Unlocker",
+  "title": "Adaptateur d'Arcane (arme principale)",
+  "icon": "i_arcaneprimary"
+ },
+ "/lotus/storeitems/types/items/miscitems/weaponsecondaryarcaneunlocker": {
+  "en": "Weapon Secondary Arcane Unlocker",
+  "title": "Adaptateur d'Arcane (arme secondaire)",
+  "icon": "i_arcanesecondary"
+ },
+ "/lotus/storeitems/types/items/miscitems/weaponutilityunlocker": {
+  "en": "Exilus Weapon Adapter",
+  "title": "Adaptateur Exilus pour Arme",
+  "icon": "i_exilusweapon"
+ },
+ "/lotus/storeitems/types/items/miscitems/utilityunlocker": {
+  "en": "Exilus Warframe Adapter",
+  "title": "Adaptateur Exilus pour Warframe",
+  "icon": "i_exiluswarframe"
+ },
+ "/lotus/storeitems/types/recipes/components/orokincatalystblueprint": {
+  "en": "Orokin Catalyst Blueprint",
+  "title": "Schéma de Catalyseur Orokin",
+  "icon": "i_catalyst"
+ },
+ "/lotus/storeitems/types/recipes/components/orokinreactorblueprint": {
+  "en": "Orokin Reactor Blueprint",
+  "title": "Schéma de Réacteur Orokin",
+  "icon": "i_reactor"
+ },
+ "/lotus/types/storeitems/boosters/affinitybooster3daystoreitem": {
+  "en": "",
+  "title": "Booster d'affinité (3 jours)",
+  "icon": "i_boostaffinity"
+ },
+ "/lotus/types/storeitems/boosters/creditbooster3daystoreitem": {
+  "en": "",
+  "title": "Booster de crédits (3 jours)",
+  "icon": "i_boostcredit"
+ },
+ "/lotus/types/storeitems/boosters/moddropchancebooster3daystoreitem": {
+  "en": "",
+  "title": "Booster de chance de mods (3 jours)",
+  "icon": "i_boostmod"
+ },
+ "/lotus/types/storeitems/boosters/resourceamount3daystoreitem": {
+  "en": "",
+  "title": "Booster de ressources (3 jours)",
+  "icon": "i_boostresource"
+ },
+ "/lotus/types/storeitems/boosters/resourcedropchance3daystoreitem": {
+  "en": "",
+  "title": "Booster de chance de ressources (3 jours)",
+  "icon": "i_boostresourcechance"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalamar": {
+  "en": "",
+  "title": "Éclat d'Archonte écarlate",
+  "icon": "i_shardcrimson"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalamarmythic": {
+  "en": "",
+  "title": "Éclat d'Archonte écarlate Tau",
+  "icon": "i_shardcrimsontau"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalboreal": {
+  "en": "",
+  "title": "Éclat d'Archonte azur",
+  "icon": "i_shardazure"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalborealmythic": {
+  "en": "",
+  "title": "Éclat d'Archonte azur Tau",
+  "icon": "i_shardazuretau"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalnira": {
+  "en": "",
+  "title": "Éclat d'Archonte ambre",
+  "icon": "i_shardamber"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalniramythic": {
+  "en": "",
+  "title": "Éclat d'Archonte ambre Tau",
+  "icon": "i_shardambertau"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalorange": {
+  "en": "",
+  "title": "Éclat d'Archonte topaze",
+  "icon": "i_shardtopaz"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalorangemythic": {
+  "en": "",
+  "title": "Éclat d'Archonte topaze Tau",
+  "icon": "i_shardtopaztau"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalgreen": {
+  "en": "",
+  "title": "Éclat d'Archonte émeraude",
+  "icon": "i_shardemerald"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalgreenmythic": {
+  "en": "",
+  "title": "Éclat d'Archonte émeraude Tau",
+  "icon": "i_shardemeraldtau"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalviolet": {
+  "en": "",
+  "title": "Éclat d'Archonte violet",
+  "icon": "i_shardviolet"
+ },
+ "/lotus/storeitems/types/gameplay/narmersorties/archoncrystalvioletmythic": {
+  "en": "",
+  "title": "Éclat d'Archonte violet Tau",
+  "icon": "i_shardviolettau"
+ },
+ "/lotus/storeitems/upgrades/mods/fusionbundles/circuitsilversteelpathfusionbundle": {
+  "en": "6,000 Endo",
+  "title": "6 000 Endo",
+  "icon": "i_endo"
+ },
+ "/lotus/storeitems/types/items/miscitems/forma": {
+  "en": "Forma",
+  "title": "Forma",
+  "icon": "i_forma"
+ },
+ "/lotus/storeitems/types/items/miscitems/weaponmeleearcaneunlocker": {
+  "en": "Melee Arcane Adapter",
+  "title": "Adaptateur d'Arcane (arme de mêlée)",
+  "icon": "i_arcanemelee"
+ },
+ "/lotus/storeitems/types/recipes/components/formaaurablueprint": {
+  "en": "Aura Forma Blueprint",
+  "title": "Schéma de Forma Omni",
+  "icon": "i_formaomni"
+ },
+ "/lotus/upgrades/calendar/explodinghealthorbs": {
+  "en": "Bad Medicine",
+  "title": "Bad Medicine",
+  "desc": "Ramasser une orbe de Santé crée une explosion de 10 m. Chaque ennemi touché donne +50 d'Armure pendant 30 s"
+ },
+ "/lotus/upgrades/calendar/sharedfreeabilityeveryxcasts": {
+  "en": "Sharing is Caring",
+  "title": "Sharing is Caring",
+  "desc": "Un pouvoir sur 10 rend le suivant gratuit, pour toi et tes alliés"
+ },
+ "/lotus/upgrades/calendar/speedbuffswhenairborne": {
+  "en": "Frequent Flyer Benefits",
+  "title": "Frequent Flyer Benefits",
+  "desc": "En l'air : +100 % de vitesse de rechargement, de cadence de tir, de lancement des pouvoirs et d'attaque en mêlée"
+ },
+ "/lotus/storeitems/types/recipes/components/weaponutilityunlockerblueprint": {
+  "en": "Exilus Weapon Adapter Blueprint",
+  "title": "Schéma d'Adaptateur Exilus pour Arme",
+  "icon": "i_exilusweapon"
+ },
+ "/lotus/storeitems/types/recipes/components/utilityunlockerblueprint": {
+  "en": "Exilus Warframe Adapter Blueprint",
+  "title": "Schéma d'Adaptateur Exilus pour Warframe",
+  "icon": "i_exiluswarframe"
+ },
+ "/lotus/storeitems/types/items/miscitems/orokincatalyst": {
+  "en": "Orokin Catalyst",
+  "title": "Catalyseur Orokin",
+  "icon": "i_catalyst"
+ },
+ "/lotus/storeitems/types/items/miscitems/orokinreactor": {
+  "en": "Orokin Reactor",
+  "title": "Réacteur Orokin",
+  "icon": "i_reactor"
+ },
+ "/lotus/storeitems/types/items/miscitems/formaaura": {
+  "en": "Omni Forma",
+  "title": "Forma Omni",
+  "icon": "i_formaomni"
+ },
+ "/lotus/storeitems/upgrades/mods/fusionbundles/circuitsilvernormalfusionbundle": {
+  "en": "500 Endo",
+  "title": "500 Endo",
+  "icon": "i_endo"
+ }
+}

@@ -50,6 +50,12 @@ go build -o reset-bot.exe
 cd ..
 
 echo.
+echo Building Weekly Bot...
+cd weekly-bot
+go build -o weekly-bot.exe
+cd ..
+
+echo.
 echo Building Watchdog Bot...
 cd watchdog-bot
 go build -o watchdog-bot.exe
@@ -62,7 +68,7 @@ go build -o orchestrator.exe
 cd ..
 
 echo.
-echo Build complete! All 9 bots ready.
+echo Build complete! All 10 bots ready.
 echo.
 echo To run: orchestrator\orchestrator.exe
 pause

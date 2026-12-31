@@ -77,8 +77,8 @@ func TestBotSpecsAreUnique(t *testing.T) {
 		keys[spec.Key] = true
 		dirs[spec.Dir] = true
 	}
-	if len(botSpecs) != 9 {
-		t.Errorf("got %d bots, expected 9", len(botSpecs))
+	if len(botSpecs) != 10 {
+		t.Errorf("got %d bots, expected 10", len(botSpecs))
 	}
 }
 
@@ -104,6 +104,8 @@ func TestEnabledPredicatesAreWiredDistinctly(t *testing.T) {
 			config.SortieEnabled = true
 		case "reset":
 			config.ResetEnabled = true
+		case "weekly":
+			config.WeeklyEnabled = true
 		case "watchdog":
 			config.WatchdogEnabled = true
 		default:

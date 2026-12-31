@@ -17,6 +17,8 @@
   "sortie_interval": 3600,
   "reset_enabled": false,
   "reset_interval": 900,
+  "weekly_enabled": false,
+  "weekly_interval": 900,
   "watchdog_enabled": true,
   "watchdog_interval": 120,
   "log_retention_days": 60,

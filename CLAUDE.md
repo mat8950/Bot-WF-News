@@ -34,6 +34,9 @@ Warframe News Monitor Bot - Discord notification bot that monitors Warframe Arch
 - **Void Trader Bot** (`voidtrader-bot/`): Polls every 30 min; Baro visits every two weeks for 48h
 - **Sortie Bot** (`sortie-bot/`): Polls hourly, the sortie rotates daily at 16:00 UTC
 - **Reset Bot** (`reset-bot/`): Polls every 15 min; one weekly digest at the Monday 00:00 UTC reset
+- **Weekly Bot** (`weekly-bot/`): Polls every 15 min; annonce une fois par semaine le
+  Circuit (Incarnons), le calendrier 1999 et le stock d'Acrithis, un message par module.
+  Un module deja annonce ne fait plus aucune requete avant le lundi suivant
 - **Watchdog Bot** (`watchdog-bot/`): Polls every 2 min; surveille les sources et
   les canaux, annonce les pannes et leur retablissement. Ne poste aucun contenu
   de jeu.
@@ -49,6 +52,7 @@ Warframe News Monitor Bot - Discord notification bot that monitors Warframe Arch
   "voidtrader_enabled": false,
   "sortie_enabled": false,
   "reset_enabled": false,
+  "weekly_enabled": false,
   "watchdog_enabled": true,
   "archon_hunt_schedule": "weekly",
   "hotfix_interval": 1,
@@ -58,6 +62,7 @@ Warframe News Monitor Bot - Discord notification bot that monitors Warframe Arch
   "voidtrader_interval": 1800,
   "sortie_interval": 3600,
   "reset_interval": 900,
+  "weekly_interval": 900,
   "watchdog_interval": 120,
   "log_retention_days": 60,
   "log_max_total_mb": 50,
@@ -101,6 +106,10 @@ Warframe News Monitor Bot - Discord notification bot that monitors Warframe Arch
 - `VOIDTRADER_WEBHOOK_URL` - Void Trader webhook URL (only if `voidtrader_enabled`)
 - `SORTIE_WEBHOOK_URL` - Sortie webhook URL (only if `sortie_enabled`)
 - `RESET_WEBHOOK_URL` - Weekly reset digest webhook URL (only if `reset_enabled`)
+- `WEEKLY_WEBHOOK_URL` - Weekly bot, salon general (only if `weekly_enabled`)
+- `WEEKLY_CIRCUIT_WEBHOOK`, `WEEKLY_CALENDAR_WEBHOOK`, `WEEKLY_ACRITHIS_WEBHOOK` - Facultatifs :
+  salon propre a un module, qui ne part alors plus dans le salon general, sauf si
+  `weekly_config.also_general` vaut `true`. Sans suffixe `_URL`, a cause du watchdog
 - `WATCHDOG_WEBHOOK_URL` - Canal propre du watchdog. **Facultatif** : sans lui, le
   watchdog diffuse dans les salons des autres bots (`broadcast`)
 - `POLL_INTERVAL_SECONDS` - Individual bot polling interval (managed by orchestrator)
@@ -333,6 +342,21 @@ cd arbitration-bot && SET GOOS=linux && SET GOARCH=amd64 && go build -o arbitrat
    2026-11-29 (`seen_fissures.json` : 4 551 entrees). Arbitrage (7 j), Baro, sortie,
    archon et reset etaient deja bornes.
 
+13. **Weekly bot** (`weekly-bot/`) : source officielle DE d'abord, warframestat en repli
+   (ordre inverse des autres bots : seule DE donne les identifiants, donc les textes
+   francais de `calendar_fr.json`). Une semaine n'est annoncee que si elle couvre
+   l'instant present, donc un worldstate fige ne produit rien.
+   **Acrithis** n'est dans aucune API : le stock vient de la page communautaire
+   `wiki.warframe.com/w/Acrithis/Current_Offerings`, relevee a la main par les joueurs.
+   Le bot attend un releve date de la semaine, et n'accepte que les 15 objets de
+   `acrithisPool` (page modifiable par n'importe qui). Mise en page en « composants v2 »
+   (`with_components=true`, drapeau `1<<15`) : le webhook n'a besoin d'aucun bot. Les
+   cartes sont dessinees par `card.go` ; icones (`icons/`) et police (`fonts/`) sont
+   embarquees. Une icone absente laisse sa case vide, avec le nom ecrit dessous.
+   **Pings** : `ping_roles` par module, `loot_roles` par objet (`loot.go` ; cle = nom de
+   l'icone, ou `module:cle`). `weekly-bot -loots` liste les cles. Une nouvelle recompense
+   du calendrier s'ajoute dans `calendar_fr.json` (texte + `icon`).
+
 ### Discord Integration
 - **Webhook Format**: Rich embeds with feature-specific colors and styling
 - **Content Types**: Archon Hunt (orange), Hotfixes (red), Invasions (purple)
@@ -395,6 +419,13 @@ cd arbitration-bot && SET GOOS=linux && SET GOARCH=amd64 && go build -o arbitrat
 │   ├── main.go
 │   ├── reset.go             - Four sources merged into one digest
 │   └── reset-bot.exe
+├── weekly-bot/              - Circuit, calendrier 1999, Acrithis
+│   ├── main.go              - Boucle, etat, envoi multipart
+│   ├── sources.go           - DE, warframestat, wiki
+│   ├── render.go            - Mise en page Discord (composants v2)
+│   ├── card.go              - Dessin des cartes (Circuit, stock, recompenses)
+│   ├── calendar_fr.json     - Textes francais du calendrier (embarque)
+│   └── icons/               - Icones du jeu en 256 px (embarquees)
 ├── sortie-bot/              - Daily sortie bot
 │   ├── main.go
 │   ├── sortie.go

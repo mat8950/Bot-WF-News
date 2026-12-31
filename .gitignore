@@ -12,6 +12,7 @@ seen_*.json
 last_archon_day.json
 watchdog_state.json
 planning_state.json
+calendar_state.json
 orchestrator-status.json
 logs/
 *.tmp
@@ -33,6 +34,7 @@ arbitration_schedule.txt
 /voidtrader-bot/voidtrader-bot
 /sortie-bot/sortie-bot
 /reset-bot/reset-bot
+/weekly-bot/weekly-bot
 /watchdog-bot/watchdog-bot
 
 # Reglages locaux des outils

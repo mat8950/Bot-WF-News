@@ -29,6 +29,7 @@ type Config struct {
 	VoidTraderEnabled   bool   `json:"voidtrader_enabled"`
 	SortieEnabled       bool   `json:"sortie_enabled"`
 	ResetEnabled        bool   `json:"reset_enabled"`
+	WeeklyEnabled       bool   `json:"weekly_enabled"`
 	WatchdogEnabled     bool   `json:"watchdog_enabled"`
 	ArchonHuntSchedule  string `json:"archon_hunt_schedule"` // "weekly" or "daily" for testing
 	HotfixInterval      int    `json:"hotfix_interval"`      // hours
@@ -38,6 +39,7 @@ type Config struct {
 	VoidTraderInterval  int    `json:"voidtrader_interval"`  // seconds
 	SortieInterval      int    `json:"sortie_interval"`      // seconds
 	ResetInterval       int    `json:"reset_interval"`       // seconds
+	WeeklyInterval      int    `json:"weekly_interval"`      // seconds
 	WatchdogInterval    int    `json:"watchdog_interval"`    // seconds
 	// LogRetentionDays borne le journal structure sur disque. Un journal qui
 	// remplit le disque finit par tuer le service qu'il devait diagnostiquer.
@@ -70,6 +72,7 @@ var botSpecs = []botSpec{
 	{"voidtrader", "voidtrader-bot", "[VOIDTRADER]", "🛒", "Baro", func(c *Config) bool { return c.VoidTraderEnabled }},
 	{"sortie", "sortie-bot", "[SORTIE]", "🎯", "Sortie", func(c *Config) bool { return c.SortieEnabled }},
 	{"reset", "reset-bot", "[RESET]", "🗓️", "Reset", func(c *Config) bool { return c.ResetEnabled }},
+	{"weekly", "weekly-bot", "[WEEKLY]", "📅", "Hebdo", func(c *Config) bool { return c.WeeklyEnabled }},
 	{"watchdog", "watchdog-bot", "[WATCHDOG]", "🩺", "Watchdog", func(c *Config) bool { return c.WatchdogEnabled }},
 }
 
@@ -190,6 +193,7 @@ func loadConfiguration() (*Config, error) {
 		VoidTraderEnabled:   true,
 		SortieEnabled:       true,
 		ResetEnabled:        true,
+		WeeklyEnabled:       false, // opt-in: sans WEEKLY_WEBHOOK_URL le bot refuse de demarrer
 		WatchdogEnabled:     true,
 		ArchonHuntSchedule:  "weekly",
 		HotfixInterval:      4,    // 4 hours (0h15, 4h15, 8h15, etc)
@@ -199,6 +203,7 @@ func loadConfiguration() (*Config, error) {
 		VoidTraderInterval:  1800, // 30 min, Baro moves every two weeks
 		SortieInterval:      3600, // hourly, the sortie rotates once a day
 		ResetInterval:       900,  // 15 min, the weekly reset lands Monday 00:00 UTC
+		WeeklyInterval:      900,  // 15 min, une seule annonce par module et par semaine
 		WatchdogInterval:    120,  // 2 min: fast enough to catch an outage, slow enough to stay quiet
 		LogRetentionDays:    60,
 		LogMaxTotalMB:       wflog.DefaultMaxTotalMB,
@@ -230,6 +235,9 @@ func loadConfiguration() (*Config, error) {
 	}
 	if enabled := os.Getenv("RESET_ENABLED"); enabled != "" {
 		config.ResetEnabled = strings.ToLower(enabled) == "true"
+	}
+	if enabled := os.Getenv("WEEKLY_ENABLED"); enabled != "" {
+		config.WeeklyEnabled = strings.ToLower(enabled) == "true"
 	}
 	if enabled := os.Getenv("WATCHDOG_ENABLED"); enabled != "" {
 		config.WatchdogEnabled = strings.ToLower(enabled) == "true"
@@ -297,6 +305,7 @@ func (o *Orchestrator) childEnv() []string {
 	env = append(env, fmt.Sprintf("VOIDTRADER_POLL_INTERVAL_SECONDS=%d", o.config.VoidTraderInterval))
 	env = append(env, fmt.Sprintf("SORTIE_POLL_INTERVAL_SECONDS=%d", o.config.SortieInterval))
 	env = append(env, fmt.Sprintf("RESET_POLL_INTERVAL_SECONDS=%d", o.config.ResetInterval))
+	env = append(env, fmt.Sprintf("WEEKLY_POLL_INTERVAL_SECONDS=%d", o.config.WeeklyInterval))
 	env = append(env, fmt.Sprintf("WATCHDOG_POLL_INTERVAL_SECONDS=%d", o.config.WatchdogInterval))
 	// Le watchdog lit l'etat publie par l'orchestrateur pour savoir quels bots
 	// tournent. Meme motif que WF_CONFIG_PATH: un chemin absolu transmis, pas

@@ -50,6 +50,12 @@ go build -o reset-bot
 cd ..
 
 echo ""
+echo "Building Weekly Bot..."
+cd weekly-bot
+go build -o weekly-bot
+cd ..
+
+echo ""
 echo "Building Watchdog Bot..."
 cd watchdog-bot
 go build -o watchdog-bot
@@ -62,6 +68,6 @@ go build -o orchestrator
 cd ..
 
 echo ""
-echo "Build complete! All 9 bots ready."
+echo "Build complete! All 10 bots ready."
 echo ""
 echo "To run: ./orchestrator/orchestrator"

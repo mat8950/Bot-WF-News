@@ -31,7 +31,7 @@ RUN_USER="${WF_RUN_USER:-warframe}"
 BACKUP_DIR="${WF_BACKUP_DIR:-/root}"
 KEEP_BACKUPS="${WF_KEEP_BACKUPS:-5}"
 
-BOTS=(orchestrator archon-hunt-bot hotfix-bot invasion-bot fissures-bot arbitration-bot voidtrader-bot sortie-bot reset-bot watchdog-bot)
+BOTS=(orchestrator archon-hunt-bot hotfix-bot invasion-bot fissures-bot arbitration-bot voidtrader-bot sortie-bot reset-bot weekly-bot watchdog-bot)
 CONFIGS=(.env config.json orchestrator-config.json)
 
 # Namespace journald du service. Fige : le nom figure aussi dans

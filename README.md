@@ -21,10 +21,10 @@ Tout passe par des **webhooks**, une fonction intégrée à Discord. Aucun bot n
 | Hotfix | Nouvelles mises à jour du jeu |
 | Sortie, Baro Ki'Teer, reset hebdo | Désactivés par défaut |
 | Watchdog | Prévient si une source ou un module tombe en panne |
-| Hebdo (`weekly-bot`) ⚠️ | Circuit et Incarnons, calendrier 1999, stock d'Acrithis |
+| Hebdo (`weekly-bot`) | Circuit et Incarnons, calendrier 1999, stock d'Acrithis, en images. Désactivé par défaut |
 
 > [!WARNING]
-> `weekly-bot` est **en développement** : son code n'est pas encore dans ce dépôt, et son affichage peut encore changer.
+> `weekly-bot` est **tout récent**. Le stock d'Acrithis vient d'un relevé fait à la main par les joueurs sur le wiki : il peut arriver en retard.
 
 ## Installation
 
@@ -42,6 +42,7 @@ bash build.sh       # Windows : build.bat
 1. **Webhooks :** dans Discord, « Modifier le salon », « Intégrations », « Webhooks », puis copie l'URL dans `.env`. Supprime les lignes que tu n'utilises pas.
 2. **Modules :** dans `orchestrator-config.json`, mets à `false` ceux que tu ne veux pas.
 3. **Pings :** dans `config.json`, colle les ID de tes rôles et choisis tes missions. Un rôle vide = pas de ping.
+   - **Loots hebdo :** dans `weekly_config.loot_roles`, un rôle par objet (`"kuva"`, `"vectis"`, `"nekros"`…). `"acrithis:kuva"` ne ping que pour Acrithis. Liste complète : `./weekly-bot/weekly-bot -loots`
 4. **Lancement :** `./orchestrator/orchestrator`
 
 Pour essayer les arbitrages sans webhook, sans rien envoyer sur Discord :
@@ -60,7 +61,9 @@ Merci à ceux qui rendent ces données accessibles :
 - [browse.wf](https://browse.wf) : planning des arbitrages ([arbys.txt](https://browse.wf/arbys.txt))
 - Arbitration Goons : classement des arbitrages par tier
 - [arbi.guide](https://arbi.guide) : infos et cartes d'arbitrage, pour choisir ses missions
-- [Wiki officiel de Warframe](https://wiki.warframe.com) : bonus des Dark Sectors, armes d'invasion
+- [Wiki officiel de Warframe](https://wiki.warframe.com) : bonus des Dark Sectors, armes d'invasion, stock d'Acrithis, calendrier 1999
+- [warframe-public-export-plus](https://github.com/calamity-inc/warframe-public-export-plus), par Calamity : textes français et icônes de `weekly-bot`
+- [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) (licence OFL) : police des images de `weekly-bot`
 - [Wiki Fandom de Warframe](https://warframe.fandom.com) : icônes affichées dans les messages
 - [Notes de mise à jour](https://www.warframe.com/patch-notes) : liens des hotfix
 - [golang.org/x/image](https://pkg.go.dev/golang.org/x/image) : dessin du calendrier
